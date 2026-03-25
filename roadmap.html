@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="4M Roadmap">
+<title>4-Month Learning Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0e;
+  --surface: #141418;
+  --surface2: #1c1c22;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f2;
+  --muted: #888892;
+  --faint: #444450;
+  --ai: #7c6ef7;
+  --ai-bg: rgba(124,110,247,0.12);
+  --ai-border: rgba(124,110,247,0.25);
+  --sd: #34d399;
+  --sd-bg: rgba(52,211,153,0.1);
+  --sd-border: rgba(52,211,153,0.25);
+  --cl: #fb923c;
+  --cl-bg: rgba(251,146,60,0.1);
+  --cl-border: rgba(251,146,60,0.25);
+  --aug: #f472b6;
+  --aug-bg: rgba(244,114,182,0.1);
+  --aug-border: rgba(244,114,182,0.25);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --mono: 'DM Mono', monospace;
+  --sans: 'Sora', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { font-size: 15px; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; padding-bottom: 80px; }
+
+/* Header */
+.header { padding: 20px 16px 0; max-width: 680px; margin: 0 auto; }
+.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.app-title { font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; font-family: var(--mono); }
+.total-badge { font-size: 11px; font-family: var(--mono); color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 20px; }
+.page-title { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.page-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+/* Overall progress */
+.overall { max-width: 680px; margin: 0 auto 20px; padding: 0 16px; }
+.overall-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ov-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; cursor: pointer; transition: border-color .2s; }
+.ov-card:hover { border-color: var(--border2); }
+.ov-card.active { border-color: var(--border2); background: var(--surface2); }
+.ov-month { font-size: 10px; font-family: var(--mono); margin-bottom: 6px; font-weight: 500; }
+.ov-bar-track { height: 3px; background: var(--border); border-radius: 2px; margin-bottom: 5px; overflow: hidden; }
+.ov-bar-fill { height: 3px; border-radius: 2px; transition: width .4s ease; }
+.ov-pct { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+
+/* Month tabs */
+.month-nav { max-width: 680px; margin: 0 auto 16px; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.month-nav::-webkit-scrollbar { display: none; }
+.mtab { font-size: 12px; font-family: var(--mono); padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all .2s; font-weight: 500; }
+.mtab.active { color: var(--text); border-color: var(--border2); background: var(--surface2); }
+
+/* Month view */
+.mview { display: none; max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.mview.active { display: block; }
+.month-hero { margin-bottom: 16px; }
+.month-label { font-size: 11px; font-family: var(--mono); font-weight: 500; margin-bottom: 4px; }
+.month-name { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.month-focus { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.month-prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.month-prog-track { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.month-prog-fill { height: 4px; border-radius: 2px; transition: width .4s ease; }
+.month-prog-pct { font-size: 12px; font-family: var(--mono); font-weight: 500; min-width: 36px; text-align: right; }
+
+/* Topic pills */
+.topic-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.tpill { font-size: 10px; font-family: var(--mono); font-weight: 500; padding: 4px 10px; border-radius: 20px; }
+
+/* Week cards */
+.weeks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.wcard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color .2s; }
+.wcard.open { border-color: var(--border2); }
+.wtop { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; user-select: none; }
+.wnum { font-size: 10px; font-family: var(--mono); font-weight: 500; padding: 3px 9px; border-radius: 10px; flex-shrink: 0; }
+.wtitle { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; line-height: 1.4; }
+.wstats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wdots { display: flex; gap: 3px; }
+.wdot { width: 6px; height: 6px; border-radius: 50%; }
+.wpct { font-size: 11px; font-family: var(--mono); color: var(--muted); }
+.wchev { font-size: 11px; color: var(--faint); transition: transform .2s; }
+.wcard.open .wchev { transform: rotate(180deg); }
+.wbody { display: none; border-top: 1px solid var(--border); }
+.wcard.open .wbody { display: block; }
+
+/* Tasks */
+.task { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); transition: background .15s; }
+.task:last-child { border-bottom: none; }
+.task:active { background: var(--surface2); }
+.task-cb-wrap { margin-top: 2px; flex-shrink: 0; }
+.task-cb { width: 16px; height: 16px; border: 1.5px solid var(--faint); border-radius: 4px; appearance: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; background: transparent; }
+.task-cb:checked { background: #34d399; border-color: #34d399; }
+.task-cb:checked::after { content: '✓'; font-size: 10px; color: #000; display: block; line-height: 1; margin-top: -1px; }
+.task-text { font-size: 13px; color: var(--text); line-height: 1.55; flex: 1; }
+.task-text.done { text-decoration: line-through; color: var(--faint); }
+.task-tags { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; align-items: flex-end; }
+.ttag { font-size: 10px; font-family: var(--mono); font-weight: 500; padding: 2px 7px; border-radius: 8px; white-space: nowrap; }
+
+/* Milestone */
+.milestone { border-radius: var(--radius); padding: 12px 14px; margin-bottom: 20px; display: flex; gap: 10px; align-items: flex-start; }
+.ms-icon { font-size: 16px; flex-shrink: 0; }
+.ms-body {}
+.ms-label { font-size: 10px; font-family: var(--mono); font-weight: 500; margin-bottom: 3px; opacity: .7; }
+.ms-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; }
+
+/* Legend */
+.legend { max-width: 680px; margin: 0 auto 16px; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+.leg { display: flex; align-items: center; gap: 5px; font-size: 11px; font-family: var(--mono); color: var(--muted); }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Bottom nav */
+.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12,12,14,0.95); backdrop-filter: blur(16px); border-top: 1px solid var(--border); display: flex; padding: 8px 16px 12px; max-width: 680px; margin: 0 auto; gap: 4px; z-index: 100; }
+.bnav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; border-radius: 8px; background: transparent; border: none; cursor: pointer; color: var(--muted); transition: all .15s; font-family: var(--sans); }
+.bnav-btn.active { color: var(--text); background: var(--surface2); }
+.bnav-icon { font-size: 16px; }
+.bnav-label { font-size: 10px; font-family: var(--mono); font-weight: 500; }
+
+/* Stats page */
+.stats-page { display: none; max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.stats-page.active { display: block; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; }
+.stat-val { font-size: 28px; font-weight: 600; font-family: var(--mono); margin-bottom: 4px; }
+.stat-lbl { font-size: 12px; color: var(--muted); }
+.topic-breakdown { margin-bottom: 20px; }
+.tb-title { font-size: 11px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.tb-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.tb-label { font-size: 12px; font-family: var(--mono); width: 100px; flex-shrink: 0; }
+.tb-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.tb-fill { height: 6px; border-radius: 3px; transition: width .4s; }
+.tb-pct { font-size: 11px; font-family: var(--mono); color: var(--muted); min-width: 32px; text-align: right; }
+
+/* Schedule page */
+.schedule-page { display: none; max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.schedule-page.active { display: block; }
+.day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 8px; overflow: hidden; }
+.day-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.day-name { font-size: 13px; font-weight: 600; color: var(--text); width: 36px; flex-shrink: 0; }
+.day-slots { flex: 1; }
+.day-slot { font-size: 12px; color: var(--muted); }
+.slot-row { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.slot-row:last-child { border-bottom: none; }
+.slot-time { font-size: 11px; font-family: var(--mono); color: var(--muted); width: 90px; flex-shrink: 0; }
+.slot-text { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+.slot-tag { font-size: 10px; font-family: var(--mono); font-weight: 500; padding: 2px 8px; border-radius: 8px; flex-shrink: 0; }
+.rest-row { padding: 9px 14px; font-size: 12px; color: var(--faint); font-family: var(--mono); }
+
+@media (max-width: 400px) {
+  .overall-grid { grid-template-columns: repeat(2,1fr); }
+  .wtitle { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span class="app-title">Learning Roadmap</span>
+    <span class="total-badge" id="total-badge">0 / 80 done</span>
+  </div>
+  <div class="page-title">.NET · AI · Cloud</div>
+  <div class="page-sub">4 months · 16 weeks · all 4 topics</div>
+</div>
+
+<!-- ROADMAP PAGE -->
+<div id="page-roadmap">
+  <div class="overall">
+    <div class="overall-grid" id="ov-grid"></div>
+  </div>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--ai)"></div>Agentic AI</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--sd)"></div>System design</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--cl)"></div>Cloud / DevOps</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--aug)"></div>AI-augmented</div>
+  </div>
+
+  <div class="month-nav" id="month-nav"></div>
+  <div id="month-views"></div>
+</div>
+
+<!-- SCHEDULE PAGE -->
+<div id="page-schedule" class="schedule-page">
+  <div style="padding-top:4px;margin-bottom:16px">
+    <div style="font-size:18px;font-weight:600;margin-bottom:3px">Weekly schedule</div>
+    <div style="font-size:13px;color:var(--muted)">Your 2 learning pockets every day</div>
+  </div>
+  <div id="schedule-content"></div>
+</div>
+
+<!-- STATS PAGE -->
+<div id="page-stats" class="stats-page">
+  <div style="padding-top:4px;margin-bottom:16px">
+    <div style="font-size:18px;font-weight:600;margin-bottom:3px">Your progress</div>
+    <div style="font-size:13px;color:var(--muted)">Across all 4 topics</div>
+  </div>
+  <div class="stats-grid" id="stats-grid"></div>
+  <div class="topic-breakdown">
+    <div class="tb-title">By topic</div>
+    <div id="topic-bars"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="btn-roadmap" onclick="switchPage('roadmap')">
+    <span class="bnav-icon">◈</span>
+    <span class="bnav-label">Roadmap</span>
+  </button>
+  <button class="bnav-btn" id="btn-schedule" onclick="switchPage('schedule')">
+    <span class="bnav-icon">◷</span>
+    <span class="bnav-label">Schedule</span>
+  </button>
+  <button class="bnav-btn" id="btn-stats" onclick="switchPage('stats')">
+    <span class="bnav-icon">◎</span>
+    <span class="bnav-label">Stats</span>
+  </button>
+</div>
+
+<script>
+const T = {
+  ai:  {color:'var(--ai)',  bg:'var(--ai-bg)',  border:'var(--ai-border)',  label:'Agentic AI'},
+  sd:  {color:'var(--sd)',  bg:'var(--sd-bg)',  border:'var(--sd-border)',  label:'Sys design'},
+  cl:  {color:'var(--cl)',  bg:'var(--cl-bg)',  border:'var(--cl-border)',  label:'Cloud'},
+  aug: {color:'var(--aug)', bg:'var(--aug-bg)', border:'var(--aug-border)', label:'AI habits'},
+};
+const TY = {
+  Audio:  {bg:'var(--ai-bg)',  tc:'var(--ai)'},
+  Read:   {bg:'var(--sd-bg)',  tc:'var(--sd)'},
+  Build:  {bg:'var(--cl-bg)',  tc:'var(--cl)'},
+  Review: {bg:'rgba(255,255,255,0.05)', tc:'var(--muted)'},
+};
+
+const MONTHS = [
+  {id:0,label:'M1',mcolor:'var(--ai)',title:'Lay every foundation',focus:'First contact with all 4 topics — no depth yet, just foundations',milestone:'First RAG chatbot live in Azure + 2 system design patterns understood',
+   weeks:[
+    {wl:'Week 1',wt:'LLMs + system design intro + Azure basics + AI tooling setup',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: Andrej Karpathy "Intro to LLMs" — split over 2–3 gym sessions',topic:'ai',type:'Audio'},
+      {text:'Gym: ByteByteGo "How does a URL shortener work?" — system design intro',topic:'sd',type:'Audio'},
+      {text:'Build: Set up .NET project with Semantic Kernel, make your first LLM call',topic:'ai',type:'Build'},
+      {text:'Read: Azure App Service overview — how .NET apps deploy to the cloud',topic:'cl',type:'Read'},
+      {text:'Build: Configure Cursor or GitHub Copilot in your IDE, do 1 task with AI assistance',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 2',wt:'Embeddings + caching patterns + containers + reviewing AI output',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Vector embeddings for developers" — YouTube or podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: ByteByteGo "Caching strategies" episode',topic:'sd',type:'Audio'},
+      {text:'Build: Add a vector store (Qdrant or Chroma) to your .NET project',topic:'ai',type:'Build'},
+      {text:'Read: Docker basics — containerise your .NET app locally',topic:'cl',type:'Read'},
+      {text:'Review: Take 1 block of Copilot-generated code, find 2 issues deliberately',topic:'aug',type:'Review'},
+    ]},
+    {wl:'Week 3',wt:'RAG pipeline + message queues + CI/CD intro + prompt engineering',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Building RAG applications" — any AI engineering podcast episode',topic:'ai',type:'Audio'},
+      {text:'Gym: ByteByteGo "Message queues explained" episode',topic:'sd',type:'Audio'},
+      {text:'Build: Ingest a document into vector store + add a query layer in .NET',topic:'ai',type:'Build'},
+      {text:'Build: Set up a GitHub Actions pipeline that builds and tests your app',topic:'cl',type:'Build'},
+      {text:'Read: Anthropic prompt engineering guide — first 3 sections',topic:'aug',type:'Read'},
+    ]},
+    {wl:'Week 4',wt:'Deploy RAG + design on paper + Azure deploy + reflect',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Build: Deploy your RAG chatbot to Azure App Service',topic:'cl',type:'Build'},
+      {text:'Review: Design "a notification system" on paper — components, flow, tradeoffs',topic:'sd',type:'Review'},
+      {text:'Build: Add a system prompt with constraints to your RAG agent',topic:'aug',type:'Build'},
+      {text:'Review: Write 3 things learned across all 4 topics this month',topic:'aug',type:'Review'},
+    ]},
+  ]},
+  {id:1,label:'M2',mcolor:'var(--sd)',title:'Go deeper on all 4',focus:'Agents with tools, distributed patterns, Azure services, AI workflows',milestone:'Tool-using agent in Azure + can design a distributed system from scratch',
+   weeks:[
+    {wl:'Week 5',wt:'Agent tool use + event-driven arch + Azure messaging + context articulation',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Function calling and tool use in LLMs" — AI podcast or YouTube',topic:'ai',type:'Audio'},
+      {text:'Gym: ByteByteGo "Event-driven architecture" episode',topic:'sd',type:'Audio'},
+      {text:'Build: Add 2 plugins to your Semantic Kernel agent (e.g. API call + file write)',topic:'ai',type:'Build'},
+      {text:'Read: Azure Service Bus overview — queues vs topics',topic:'cl',type:'Read'},
+      {text:'Practice: Write a precise spec for one feature, let AI implement it, review the result',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 6',wt:'MCP + database design + Azure containers + AI code review habits',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "What is Model Context Protocol (MCP)?" — any tech podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: "Database sharding and replication" — ByteByteGo',topic:'sd',type:'Audio'},
+      {text:'Build: Create a simple MCP server exposing one tool to your agent',topic:'ai',type:'Build'},
+      {text:'Build: Containerise your agent app, push to Azure Container Registry',topic:'cl',type:'Build'},
+      {text:'Review: Audit your MCP code for security — input validation, auth, error handling',topic:'aug',type:'Review'},
+    ]},
+    {wl:'Week 7',wt:'Multi-step planning + API design + Kubernetes intro + workflow automation',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "How AI agents plan multi-step tasks" — any agentic AI podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: "REST API design best practices" — ByteByteGo or similar',topic:'sd',type:'Audio'},
+      {text:'Read: Azure Kubernetes Service (AKS) intro — when containers need orchestration',topic:'cl',type:'Read'},
+      {text:'Build: Add a planner to your agent that breaks a goal into sub-steps automatically',topic:'ai',type:'Build'},
+      {text:'Build: Set up a Cursor rules file — document your code standards for AI',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 8',wt:'Agent + tool integration + system design mock + IaC + review',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Build: Agent that calls an external API and uses the result to answer a user question',topic:'ai',type:'Build'},
+      {text:'Review: Design "a ride-sharing backend" on paper — full system, tradeoffs',topic:'sd',type:'Review'},
+      {text:'Build: Write a Bicep or Terraform file that provisions your Azure resources',topic:'cl',type:'Build'},
+      {text:'Review: Write what you learned this month + 1 pattern to apply at work',topic:'aug',type:'Review'},
+    ]},
+  ]},
+  {id:2,label:'M3',mcolor:'var(--cl)',title:'Multi-agent + cloud architecture',focus:'Orchestrate agents, production-grade cloud patterns, advanced system design',milestone:'Multi-agent system in Azure with observability + passed a mock system design interview',
+   weeks:[
+    {wl:'Week 9',wt:'Multi-agent orchestration + CAP theorem + observability + AI in PRs',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Multi-agent systems and orchestration" — AI engineering conference talk',topic:'ai',type:'Audio'},
+      {text:'Gym: "CAP theorem and consistency models" — ByteByteGo',topic:'sd',type:'Audio'},
+      {text:'Build: Add a second specialist agent — planner delegates to it',topic:'ai',type:'Build'},
+      {text:'Build: Add Application Insights — logging, tracing, alerts',topic:'cl',type:'Build'},
+      {text:'Practice: Use AI to write a code review checklist for your project standards',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 10',wt:'Agent state + distributed caching + Azure cost optimisation + AI specs',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Managing state in agentic AI systems" — LLM engineering podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: "Redis and distributed caching" — ByteByteGo or similar',topic:'sd',type:'Audio'},
+      {text:'Build: Add conversation memory + state persistence to your multi-agent system',topic:'ai',type:'Build'},
+      {text:'Read: Azure pricing and cost management — understand what your app costs',topic:'cl',type:'Read'},
+      {text:'Practice: Write a full feature spec (requirements + constraints + edge cases) then implement with AI',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 11',wt:'Advanced RAG + streaming service design + serverless + pattern recognition',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Advanced RAG — reranking, hybrid search" — AI podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: "Designing a video streaming service" — Gaurav Sen or similar YouTube',topic:'sd',type:'Audio'},
+      {text:'Build: Add hybrid search (keyword + semantic) to your RAG pipeline',topic:'ai',type:'Build'},
+      {text:'Build: Move one part of your agent system to Azure Functions (serverless)',topic:'cl',type:'Build'},
+      {text:'Review: Review 3 PRs at work specifically looking for AI-generation errors',topic:'aug',type:'Review'},
+    ]},
+    {wl:'Week 12',wt:'Full system design practice + production hardening + GitOps + reflect',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Review: Design "an AI-powered customer support platform" — full architecture on paper',topic:'sd',type:'Review'},
+      {text:'Build: Add rate limiting, retries, and circuit breakers to your agent system',topic:'ai',type:'Build'},
+      {text:'Build: Set up GitHub Actions with staging + production environments',topic:'cl',type:'Build'},
+      {text:'Review: Write how your use of AI tools has changed over 3 months',topic:'aug',type:'Review'},
+    ]},
+  ]},
+  {id:3,label:'M4',mcolor:'var(--aug)',title:'Architect-level thinking',focus:'Synthesise everything — design, communicate, harden, plan forward',milestone:'Deployed production-ready project + publicly shareable writeup or demo',
+   weeks:[
+    {wl:'Week 13',wt:'Architecture review + advanced system design + IaC + teach one thing',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Software architecture trade-offs" — architecture-focused podcast',topic:'ai',type:'Audio'},
+      {text:'Gym: "How Discord scaled to millions of users" — system design deep dive',topic:'sd',type:'Audio'},
+      {text:'Review: Audit your entire project — security, scalability, cost, maintainability',topic:'ai',type:'Review'},
+      {text:'Build: Convert all Azure resources to Infrastructure-as-Code (Bicep or Terraform)',topic:'cl',type:'Build'},
+      {text:'Teach: Explain one thing you\'ve learned to a colleague or write a LinkedIn post',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 14',wt:'Agentic system design + distributed transactions + zero-downtime deploy + AI workflow docs',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Gym: "Designing production agentic systems" — AI engineering conference talk (YouTube)',topic:'ai',type:'Audio'},
+      {text:'Gym: "SAGA pattern and distributed transactions" — ByteByteGo',topic:'sd',type:'Audio'},
+      {text:'Build: Document your agent system architecture as an ADR (Architecture Decision Record)',topic:'ai',type:'Build'},
+      {text:'Build: Implement blue/green or canary deployment on your Azure app',topic:'cl',type:'Build'},
+      {text:'Build: Document your personal AI dev workflow — what you use AI for, how you review output',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 15',wt:'Open-source contribution + system design at work + cert prep + mentor',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Build: Open a GitHub issue or PR on a Semantic Kernel or open-source AI project',topic:'ai',type:'Build'},
+      {text:'Review: Propose a system improvement at work using what you\'ve learned',topic:'sd',type:'Review'},
+      {text:'Read: AZ-204 or AZ-305 practice exam — identify your weakest area',topic:'cl',type:'Read'},
+      {text:'Teach: Help a junior colleague use AI tools more effectively — 30 min pairing session',topic:'aug',type:'Build'},
+    ]},
+    {wl:'Week 16',wt:'Publish project + final system design mock + plan next 4 months',topics:['ai','sd','cl','aug'],tasks:[
+      {text:'Build: Write a README or blog post — what you built, why, and what you learned',topic:'aug',type:'Build'},
+      {text:'Review: Final mock — design any complex system end to end in 45 mins',topic:'sd',type:'Review'},
+      {text:'Review: What Azure skills remain? Plan your certification target for next cycle',topic:'cl',type:'Review'},
+      {text:'Review: Write your next 4-month plan — what goes deeper, what\'s new',topic:'aug',type:'Review'},
+    ]},
+  ]},
+];
+
+const SCHEDULE = [
+  {day:'Mon', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: Agentic AI podcast or lecture', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+    {time:'9:00–9:30pm', text:'Pre-gaming: Build session — Semantic Kernel / RAG', tag:'Build', tc:'var(--cl)', bg:'var(--cl-bg)'},
+  ]},
+  {day:'Tue', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: System design podcast (ByteByteGo)', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+    {time:'9:00–9:30pm', text:'Pre-gaming: Read — articles, docs, or book chapter', tag:'Read', tc:'var(--sd)', bg:'var(--sd-bg)'},
+  ]},
+  {day:'Wed', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: Cloud / DevOps podcast or YouTube', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+  ], rest:'No pre-gaming tonight — full rest'},
+  {day:'Thu', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: AI engineering conference talk', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+    {time:'9:00–9:30pm', text:'Pre-gaming: Build session — system design on paper or code', tag:'Build', tc:'var(--cl)', bg:'var(--cl-bg)'},
+  ]},
+  {day:'Fri', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: AI-augmented habits — Pragmatic Engineer', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+    {time:'9:00–9:30pm', text:'Pre-gaming: Review — write 3 things learned this week', tag:'Review', tc:'var(--muted)', bg:'rgba(255,255,255,0.05)'},
+  ]},
+  {day:'Sat', slots:[
+    {time:'6:30–9:00am', text:'Gym — earphones in: Free pick — whatever topic interests you', tag:'Audio', tc:'var(--ai)', bg:'var(--ai-bg)'},
+  ], rest:'No pre-gaming — enjoy your evening fully'},
+  {day:'Sun', slots:[], rest:'Full rest. No learning. Relationship, gaming, life.'},
+];
+
+const SK = 'rm_pwa_v1';
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(SK)||'{}'); } catch(e){}
+function save(){ try{localStorage.setItem(SK,JSON.stringify(checked));}catch(e){} }
+
+function totalTasks(){ let t=0; MONTHS.forEach(m=>m.weeks.forEach(w=>t+=w.tasks.length)); return t; }
+function totalDone(){ return Object.values(checked).filter(Boolean).length; }
+
+function getPct(mi){
+  const m=MONTHS[mi]; let tot=0,done=0;
+  m.weeks.forEach((w,wi)=>w.tasks.forEach((_,ti)=>{ tot++; if(checked[`${mi}-${wi}-${ti}`]) done++; }));
+  return tot ? Math.round(done/tot*100) : 0;
+}
+
+function getTopicStats(){
+  const counts={ai:{tot:0,done:0},sd:{tot:0,done:0},cl:{tot:0,done:0},aug:{tot:0,done:0}};
+  MONTHS.forEach((m,mi)=>m.weeks.forEach((w,wi)=>w.tasks.forEach((t,ti)=>{
+    counts[t.topic].tot++;
+    if(checked[`${mi}-${wi}-${ti}`]) counts[t.topic].done++;
+  })));
+  return counts;
+}
+
+function renderOverall(){
+  const el=document.getElementById('ov-grid'); el.innerHTML='';
+  MONTHS.forEach((m,mi)=>{
+    const pct=getPct(mi);
+    const d=document.createElement('div');
+    d.className='ov-card'+(mi===0?' active':'');
+    d.onclick=()=>switchMonth(mi);
+    d.innerHTML=`<div class="ov-month" style="color:${m.mcolor}">${m.label}</div>
+      <div class="ov-bar-track"><div class="ov-bar-fill" id="ovf-${mi}" style="width:${pct}%;background:${m.mcolor}"></div></div>
+      <div class="ov-pct" id="ovp-${mi}">${pct}%</div>`;
+    el.appendChild(d);
+  });
+}
+
+function renderTabs(){
+  const el=document.getElementById('month-nav'); el.innerHTML='';
+  MONTHS.forEach((m,mi)=>{
+    const b=document.createElement('button');
+    b.className='mtab'+(mi===0?' active':'');
+    b.id='mtab-'+mi; b.textContent=m.label+' · '+m.title;
+    b.onclick=()=>switchMonth(mi);
+    el.appendChild(b);
+  });
+}
+
+function renderViews(){
+  const el=document.getElementById('month-views'); el.innerHTML='';
+  MONTHS.forEach((m,mi)=>{
+    const pct=getPct(mi);
+    const view=document.createElement('div');
+    view.className='mview'+(mi===0?' active':'');
+    view.id='mview-'+mi;
+    const topicSet=[...new Set(m.weeks.flatMap(w=>w.topics))];
+    view.innerHTML=`
+      <div class="month-hero">
+        <div class="month-label" style="color:${m.mcolor}">${m.label} · ${m.title}</div>
+        <div class="month-focus">${m.focus}</div>
+        <div class="topic-pills">${topicSet.map(k=>`<span class="tpill" style="background:${T[k].bg};color:${T[k].color};border:1px solid ${T[k].border}">${T[k].label}</span>`).join('')}</div>
+        <div class="month-prog-row">
+          <div class="month-prog-track"><div class="month-prog-fill" id="pf-${mi}" style="width:${pct}%;background:${m.mcolor}"></div></div>
+          <div class="month-prog-pct" id="pp-${mi}" style="color:${m.mcolor}">${pct}%</div>
+        </div>
+      </div>`;
+    const weeks=document.createElement('div'); weeks.className='weeks';
+    m.weeks.forEach((w,wi)=>{
+      const wDone=w.tasks.filter((_,ti)=>checked[`${mi}-${wi}-${ti}`]).length;
+      const wc=document.createElement('div'); wc.className='wcard';
+      wc.innerHTML=`
+        <div class="wtop" onclick="toggleW(${mi},${wi},this)">
+          <span class="wnum" style="background:${T['ai'].bg};color:${m.mcolor}">${w.wl}</span>
+          <span class="wtitle">${w.wt}</span>
+          <span class="wstats">
+            <span class="wdots">${[...new Set(w.topics)].map(k=>`<span class="wdot" style="background:${T[k].color}"></span>`).join('')}</span>
+            <span class="wpct" id="wp-${mi}-${wi}">${wDone}/${w.tasks.length}</span>
+            <span class="wchev">▼</span>
+          </span>
+        </div>
+        <div class="wbody" id="wb-${mi}-${wi}">
+          ${w.tasks.map((t,ti)=>`
+            <div class="task">
+              <div class="task-cb-wrap"><input type="checkbox" class="task-cb" ${checked[`${mi}-${wi}-${ti}`]?'checked':''} onchange="chk(${mi},${wi},${ti},this.checked)"></div>
+              <span class="task-text ${checked[`${mi}-${wi}-${ti}`]?'done':''}" id="tl-${mi}-${wi}-${ti}">${t.text}</span>
+              <div class="task-tags">
+                <span class="ttag" style="background:${T[t.topic].bg};color:${T[t.topic].color}">${T[t.topic].label}</span>
+                <span class="ttag" style="background:${TY[t.type].bg};color:${TY[t.type].tc}">${t.type}</span>
+              </div>
+            </div>`).join('')}
+        </div>`;
+      weeks.appendChild(wc);
+    });
+    view.appendChild(weeks);
+    const ms=document.createElement('div');
+    ms.className='milestone'; ms.style.background=T['ai'].bg; ms.style.border=`1px solid ${T['ai'].border}`;
+    ms.innerHTML=`<div class="ms-icon" style="color:${m.mcolor}">★</div>
+      <div><div class="ms-label" style="color:${m.mcolor}">Month milestone</div>
+      <div class="ms-title">${m.milestone}</div></div>`;
+    view.appendChild(ms);
+    el.appendChild(view);
+  });
+}
+
+function renderSchedule(){
+  const el=document.getElementById('schedule-content'); el.innerHTML='';
+  SCHEDULE.forEach(day=>{
+    const d=document.createElement('div'); d.className='day-card';
+    let inner=`<div class="day-header"><div class="day-name">${day.day}</div></div>`;
+    if(day.slots.length===0){
+      inner+=`<div class="rest-row">Full rest day — no learning</div>`;
+    } else {
+      day.slots.forEach(s=>{
+        inner+=`<div class="slot-row">
+          <span class="slot-time">${s.time}</span>
+          <span class="slot-text">${s.text}</span>
+          <span class="slot-tag" style="background:${s.bg};color:${s.tc}">${s.tag}</span>
+        </div>`;
+      });
+      if(day.rest) inner+=`<div class="rest-row">${day.rest}</div>`;
+    }
+    d.innerHTML=inner; el.appendChild(d);
+  });
+}
+
+function renderStats(){
+  const done=totalDone(), tot=totalTasks();
+  const el=document.getElementById('stats-grid'); el.innerHTML='';
+  const stats=[
+    {val:done, lbl:'Tasks done', color:'var(--sd)'},
+    {val:tot-done, lbl:'Remaining', color:'var(--muted)'},
+    {val:Math.round(done/tot*100)+'%', lbl:'Overall progress', color:'var(--ai)'},
+    {val: MONTHS.filter((_,i)=>getPct(i)===100).length+'/4', lbl:'Months complete', color:'var(--cl)'},
+  ];
+  stats.forEach(s=>{
+    const d=document.createElement('div'); d.className='stat-card';
+    d.innerHTML=`<div class="stat-val" style="color:${s.color}">${s.val}</div><div class="stat-lbl">${s.lbl}</div>`;
+    el.appendChild(d);
+  });
+  const tc=getTopicStats();
+  const bars=document.getElementById('topic-bars'); bars.innerHTML='';
+  Object.entries(tc).forEach(([k,v])=>{
+    const pct=v.tot?Math.round(v.done/v.tot*100):0;
+    const row=document.createElement('div'); row.className='tb-row';
+    row.innerHTML=`<div class="tb-label" style="color:${T[k].color}">${T[k].label}</div>
+      <div class="tb-track"><div class="tb-fill" style="width:${pct}%;background:${T[k].color}"></div></div>
+      <div class="tb-pct">${pct}%</div>`;
+    bars.appendChild(row);
+  });
+}
+
+function switchMonth(mi){
+  document.querySelectorAll('.ov-card').forEach((c,i)=>c.classList.toggle('active',i===mi));
+  document.querySelectorAll('.mtab').forEach((b,i)=>b.classList.toggle('active',i===mi));
+  document.querySelectorAll('.mview').forEach((v,i)=>v.classList.toggle('active',i===mi));
+}
+
+function toggleW(mi,wi,el){
+  const wc=el.closest('.wcard');
+  const body=document.getElementById(`wb-${mi}-${wi}`);
+  wc.classList.toggle('open');
+}
+
+function chk(mi,wi,ti,val){
+  const k=`${mi}-${wi}-${ti}`; checked[k]=val; save();
+  const lbl=document.getElementById(`tl-${mi}-${wi}-${ti}`);
+  if(lbl) lbl.className='task-text'+(val?' done':'');
+  const pct=getPct(mi);
+  const pf=document.getElementById('pf-'+mi); if(pf) pf.style.width=pct+'%';
+  const pp=document.getElementById('pp-'+mi); if(pp) pp.textContent=pct+'%';
+  const ovf=document.getElementById('ovf-'+mi); if(ovf) ovf.style.width=pct+'%';
+  const ovp=document.getElementById('ovp-'+mi); if(ovp) ovp.textContent=pct+'%';
+  const wDone=MONTHS[mi].weeks[wi].tasks.filter((_,ti2)=>checked[`${mi}-${wi}-${ti2}`]).length;
+  const tot=MONTHS[mi].weeks[wi].tasks.length;
+  const wp=document.getElementById(`wp-${mi}-${wi}`); if(wp) wp.textContent=`${wDone}/${tot}`;
+  const tb=document.getElementById('total-badge');
+  if(tb) tb.textContent=`${totalDone()} / ${totalTasks()} done`;
+}
+
+function switchPage(page){
+  ['roadmap','schedule','stats'].forEach(p=>{
+    const pageEl=document.getElementById('page-'+p);
+    const btnEl=document.getElementById('btn-'+p);
+    if(pageEl) pageEl.style.display=p===page?'block':'none';
+    if(btnEl) btnEl.classList.toggle('active',p===page);
+    if(p==='stats'&&p===page) renderStats();
+  });
+}
+
+renderOverall(); renderTabs(); renderViews(); renderSchedule();
+document.getElementById('total-badge').textContent=`${totalDone()} / ${totalTasks()} done`;
+document.getElementById('page-schedule').style.display='none';
+document.getElementById('page-stats').style.display='none';
+document.querySelectorAll('.mview')[0].querySelectorAll('.wcard')[0].classList.add('open');
+document.getElementById(`wb-0-0`).style.display='block';
+</script>
+</body>
+</html>
